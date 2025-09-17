@@ -8,4 +8,5 @@ import lombok.Data;
 public class LeaderboardEntry {
     private String username;
     private int score;
+    private int problemsSolved;
 }

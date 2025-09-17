@@ -4,11 +4,11 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
+@Table(name = "users")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "users") // avoid SQL reserved word conflicts
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,10 +1,11 @@
 package com.shodhacode.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDateTime;
+import java.util.*;
 
 @Entity
 @Data
@@ -18,7 +19,19 @@ public class Contest {
 
     private String name;
 
-    @OneToMany(mappedBy = "contest", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Problem> problems = new ArrayList<>();
-}
+    @Lob
+    private String description;
 
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+
+    @OneToMany(mappedBy = "contest", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @JsonManagedReference
+    private List<Problem> problems = new ArrayList<>();
+
+    @ManyToMany
+    @JoinTable(name = "contest_user",
+            joinColumns = @JoinColumn(name = "contest_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id"))
+    private Set<User> participants = new HashSet<>();
+}

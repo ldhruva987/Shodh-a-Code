@@ -15,14 +15,14 @@ public class SubmissionController {
     private final SubmissionService submissionService;
 
     @PostMapping
-    public Submission submit(@RequestBody SubmissionRequest req) {
-        return submissionService.createAndQueue(req);
+    public ResponseEntity<Submission> submit(@RequestBody SubmissionRequest request) {
+        Submission submission = submissionService.createSubmission(request);
+        return ResponseEntity.ok(submission);
     }
 
-    @GetMapping("/{submissionId}")
-    public ResponseEntity<Submission> getSubmission(@PathVariable Long submissionId) {
-        return submissionService.getSubmission(submissionId)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    @GetMapping("/{id}")
+    public ResponseEntity<Submission> getSubmission(@PathVariable Long id) {
+        Submission submission = submissionService.getSubmission(id);
+        return ResponseEntity.ok(submission);
     }
 }

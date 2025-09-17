@@ -17,10 +17,14 @@ public class ContestController {
 
     @GetMapping("/{contestId}")
     public ResponseEntity<Contest> getContest(@PathVariable Long contestId) {
-        return contestService.getContest(contestId)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        try {
+            Contest contest = contestService.getContest(contestId);
+            return ResponseEntity.ok(contest);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
+
 
     @GetMapping("/{contestId}/leaderboard")
     public List<LeaderboardEntry> getLeaderboard(@PathVariable Long contestId) {
